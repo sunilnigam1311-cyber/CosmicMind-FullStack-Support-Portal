@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div style="text-align: center; padding: 40px 20px;">
+    <h1 style="font-family: 'Orbitron', sans-serif; font-size: 42px; color: #00ffcc; text-shadow: 0 0 15px rgba(0,255,204,0.6); margin-bottom: 20px;">
+        Welcome to CosmicMind AI
+    </h1>
+    <p style="font-size: 18px; color: #aaa; max-width: 600px; margin: 0 auto 40px auto; line-height: 1.6;">
+        An intelligent, semantic neural network processing portal designed to guide students through academic, emotional, and situational challenges.
+    </p>
+
+    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 50px;">
+        <a href="{% url 'login' %}" class="btn" style="text-decoration: none; display: inline-block;">
+            🔐 Existing User Login
+        </a>
+        <a href="{% url 'register' %}" class="btn" style="text-decoration: none; display: inline-block; background: linear-gradient(45deg, #ff007f, #7f00ff); color: white;">
+            🚀 New Student Register
+        </a>
+    </div>
+
+    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; margin-top: 20px;">
+        <p style="color: #666; font-size: 14px; margin-bottom: 10px;">System Controller & Faculty Access Only:</p>
+        <a href="/admin/" target="_blank" style="color: #00ffcc; text-decoration: none; font-size: 14px; font-family: 'Orbitron'; letter-spacing: 1px;">
+            ⚙️ Open Admin Control Panel &rarr;
+        </a>
+    </div>
+</div>
+{% endblock %}

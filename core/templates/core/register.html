@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Create your CosmicMind Account</h2>
+<p style="margin-bottom: 20px; color: #aaa;">Step 1 of 2: Create secure credentials</p>
+
+<form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+            <span style="color: #ff3366; font-size: 14px;">{{ field.errors }}</span>
+        </div>
+    {% endfor %}
+    <button type="submit" class="btn">Next: Profile Details</button>
+</form>
+
+<!-- NEW: Quick Navigation Link -->
+<p style="margin-top:20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+    Already have an account? 
+    <a href="{% url 'login' %}" style="color:#00ffcc; text-decoration: none; font-weight: bold; transition: 0.3s;">
+        Log in here &rarr;
+    </a>
+</p>
+{% endblock %}

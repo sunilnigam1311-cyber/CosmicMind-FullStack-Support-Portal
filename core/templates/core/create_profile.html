@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Student Profile Matrix</h2>
+<p style="margin-bottom:20px; color:#aaa;">Please enter your authentic details to customize system insights.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="full_name" required placeholder="John Doe">
+    </div>
+    <div class="form-group">
+        <label>Academic Landscape</label>
+        <select name="academic_status" required id="academic_status">
+            <option value="school">School Student</option>
+            <option value="college">College Student</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label id="std-label">Standard / Grade</label>
+        <input type="text" name="standard_or_degree" required placeholder="e.g. 12th Standard or B.Sc Computer Science">
+    </div>
+    <div class="form-group">
+        <label>Academic Year / Stream</label>
+        <input type="text" name="academic_year" required placeholder="e.g. 2026 or 2nd Year">
+    </div>
+    <button type="submit" class="btn">Finalize & Connect</button>
+</form>
+
+<script>
+    const statusSelect = document.getElementById('academic_status');
+    const label = document.getElementById('std-label');
+    statusSelect.addEventListener('change', function() {
+        if(this.value === 'college') {
+            label.innerText = "Degree Course Program";
+        } else {
+            label.innerText = "Standard / Grade";
+        }
+    });
+</script>
+{% endblock %}

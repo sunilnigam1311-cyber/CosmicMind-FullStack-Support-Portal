@@ -1,0 +1,45 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom:15px; margin-bottom:30px;">
+    <h3>Welcome back, {{ profile.full_name }}</h3>
+    <p style="color:#00ffcc; font-size:14px;">Status: {{ profile.get_academic_status_display }} | {{ profile.standard_or_degree }} (Year: {{ profile.academic_year }})</p>
+</div>
+
+<h2>What is weighing on your mind today?</h2>
+<p style="color:#aaa; margin-bottom:20px;">Express your issues freely below. Our platform reads keyword signatures to output remedial modules.</p>
+
+<form method="post" style="margin-bottom: 40px;">
+    {% csrf_token %}
+    <div class="form-group">
+        <textarea name="problem" rows="4" required placeholder="Type your concerns here... (e.g., 'I am completely broken-up and stressed' or 'parents fight all day long')">{{ user_input }}</textarea>
+    </div>
+    <button type="submit" class="btn">Analyze Matrix & Fetch Solutions</button>
+</form>
+
+{% if searched %}
+    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius:10px;">
+        <h3 style="color:#00ffcc; margin-bottom:15px;">System Analysis Output:</h3>
+        {% if topics %}
+    {% for topic in topics %}
+        <div style="margin-bottom: 35px; border-left: 4px solid #00ffcc; padding-left:15px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h4 style="font-size:22px; color:#00ffcc; font-family:'Orbitron';">{{ topic.title }}</h4>
+                <span style="background: rgba(0, 255, 204, 0.15); color: #00ffcc; border: 1px solid #00ffcc; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-family: 'Orbitron';">
+                    🤖 AI Match: {{ topic.ai_confidence }}%
+                </span>
+            </div>
+            
+            {% for strategy in topic.strategies.all %}
+                <div style="margin-top: 15px; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                    <h5 style="color: #fff; font-size: 16px; font-family: 'Orbitron';">💡 {{ strategy.strategy_name }}</h5>
+                    <p style="margin-top: 8px; color: #ddd; line-height: 1.6; white-space: pre-line;">{{ strategy.solution_text }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+{% else %}
+    <p style="color:#ff3366;">Our AI engine could not confidently isolate an explicit stress pattern matching this input context. Please try adjusting your wording slightly.</p>
+{% endif %}
+ </div>
+{% endif %}
+{% endblock %}

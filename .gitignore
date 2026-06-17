@@ -1,0 +1,14 @@
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Python caching files
+__pycache__/
+*.pyc
+
+# Local Database (Keep your secrets and local users private)
+db.sqlite3
+
+# VS Code environment configuration files
+.vscode/

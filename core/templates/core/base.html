@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stellar Support Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            background-color: #020208;
+            min-height: 100vh;
+        }
+        #galaxy-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+        }
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px; background: rgba(10, 10, 30, 0.6);
+            backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .navbar h1 { font-family: 'Orbitron', sans-serif; font-size: 24px; color: #00ffcc; text-shadow: 0 0 10px #00ffcc; }
+        .nav-links a { color: #fff; text-decoration: none; margin-left: 20px; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: #00ffcc; }
+        .main-container { max-width: 900px; margin: 50px auto; padding: 30px; background: rgba(15, 15, 40, 0.75); backdrop-filter: blur(15px); border-radius: 16px; border: 1px solid rgba(0, 255, 204, 0.2); box-shadow: 0 0 30px rgba(0, 255, 204, 0.1); }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #00ffcc; letter-spacing: 1px;}
+        input, select, textarea { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff; font-size: 16px; font-family: 'Rajdhani', sans-serif; transition: 0.3s; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #00ffcc; box-shadow: 0 0 10px rgba(0,255,204,0.5); }
+        .btn { background: linear-gradient(45deg, #00ffcc, #0099ff); color: #050515; border: none; padding: 12px 25px; font-family: 'Orbitron', sans-serif; font-weight: 700; border-radius: 8px; cursor: pointer; transition: 0.3s; letter-spacing: 1px; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,255,204,0.4); }
+        .audio-controls { position: fixed; bottom: 20px; right: 20px; background: rgba(0,0,0,0.7); padding: 10px; border-radius: 30px; border: 1px solid #00ffcc; z-index: 100; display: flex; align-items: center; gap: 10px; }
+    </style>
+</head>
+<body>
+    <canvas id="galaxy-bg"></canvas>
+
+    <div class="audio-controls">
+        <span style="font-size:12px; color:#00ffcc;">🌌 Soothing Audio:</span>
+        <audio id="bg-audio" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+        <button class="btn" style="padding:5px 10px; font-size:12px;" onclick="toggleAudio()">Play/Pause</button>
+    </div>
+
+    <nav class="navbar">
+        <h1>🌌 CosmicMind</h1>
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background:none; border:none; color:white; cursor:pointer; font-family:'Rajdhani'; font-size:16px; font-weight:600; margin-left:20px;">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="main-container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        // Interactive Galaxy Animation
+        const canvas = document.getElementById('galaxy-bg');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        for(let i=0; i<150; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.5,
+                vx: (Math.random() - 0.5) * 0.2,
+                vy: (Math.random() - 0.5) * 0.2,
+                alpha: Math.random()
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle = '#020208';
+            ctx.fillRect(0,0,canvas.width,canvas.height);
+            
+            stars.forEach(s => {
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(0, 255, 204, ${s.alpha})`;
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI*2);
+                ctx.fill();
+                s.x += s.vx;
+                s.y += s.vy;
+                if(s.x < 0 || s.x > canvas.width) s.vx *= -1;
+                if(s.y < 0 || s.y > canvas.height) s.vy *= -1;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Audio Handler
+        function toggleAudio() {
+            const audio = document.getElementById('bg-audio');
+            if(audio.paused) { audio.play(); } else { audio.pause(); }
+        }
+    </script>
+</body>
+</html>
